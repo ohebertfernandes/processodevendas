@@ -3,330 +3,401 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Fluxo Comercial | Velot Motors</title>
+    <title>Manual Operacional de Vendas | Velot Motors</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
     <style>
-        body { font-family: 'Inter', sans-serif; }
+        body { font-family: 'Roboto', sans-serif; }
+        
+        /* Estilos da Linha do Tempo (Visual Flow) */
+        .step-item { position: relative; padding-bottom: 3rem; padding-left: 4rem; }
+        .step-item:last-child { padding-bottom: 0; border-left: 0; }
+        
+        /* Linha Vertical Conectora */
         .step-line {
             position: absolute;
-            left: 24px;
-            top: 60px;
-            bottom: -20px;
+            left: 23px; /* Centraliza no ícone de 48px (left 0 + 24px center) */
+            top: 48px;
+            bottom: -10px;
             width: 4px;
-            background-color: #e5e7eb;
+            background-color: #cbd5e1; /* slate-300 */
             z-index: 0;
         }
         .step-item:last-child .step-line { display: none; }
-        .tool-badge {
-            background-color: #EFF6FF;
-            color: #1D4ED8;
-            border: 1px solid #BFDBFE;
-        }
-        .doc-badge {
-            background-color: #FFF7ED;
-            color: #C2410C;
-            border: 1px solid #FED7AA;
-        }
-        .check-list li {
-            margin-bottom: 0.5rem;
+
+        /* Ícones da Linha do Tempo */
+        .step-icon {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
             display: flex;
-            align-items: flex-start;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.25rem;
+            color: white;
+            z-index: 10;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            border: 4px solid #f1f5f9; /* slate-100 para dar espaçamento visual */
         }
-        .check-list li i {
-            margin-top: 0.25rem;
-            margin-right: 0.5rem;
+
+        /* Cores Específicas */
+        .border-bank { border-left: 4px solid #22c55e; }
+        .border-velot { border-left: 4px solid #ef4444; }
+        
+        .script-box {
+            background-color: #f8fafc;
+            border-left: 4px solid #6366f1;
+            padding: 1rem;
+            font-style: italic;
+            color: #475569;
+            margin-top: 0.5rem;
         }
+        .data-required {
+            background-color: #fffbeb;
+            border: 1px solid #fcd34d;
+            color: #92400e;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 2px;
+        }
+        
+        /* Tag de Obrigatório */
+        .required-tag {
+            background-color: #fee2e2;
+            color: #991b1b;
+            font-size: 0.60rem;
+            font-weight: 700;
+            padding: 2px 6px;
+            border-radius: 9999px;
+            margin-left: auto;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        /* Diagrama Horizontal (Topo) */
+        .flow-arrow { flex: 1; height: 2px; background: #cbd5e1; position: relative; top: 50%; margin: 0 10px; }
+        .flow-arrow::after { content: '►'; position: absolute; right: -5px; top: -11px; color: #cbd5e1; font-size: 14px; }
     </style>
 </head>
-<body class="bg-slate-50 text-slate-800">
+<body class="bg-slate-100 text-slate-800">
 
-    <!-- Header -->
-    <header class="bg-gradient-to-r from-red-700 to-red-900 text-white py-8 shadow-lg">
-        <div class="container mx-auto px-4">
-            <div class="flex flex-col md:flex-row justify-between items-center">
+    <!-- Navbar -->
+    <nav class="bg-slate-900 text-white p-4 sticky top-0 z-50 shadow-md">
+        <div class="container mx-auto flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <i class="fa-solid fa-motorcycle text-red-600 text-2xl"></i>
                 <div>
-                    <h1 class="text-3xl font-bold mb-2"><i class="fa-solid fa-motorcycle mr-2"></i> Velot Motors</h1>
-                    <p class="text-red-100 text-lg">Fluxo Comercial & Checklist Obrigatório</p>
+                    <h1 class="font-bold text-lg leading-tight">Velot Motors</h1>
+                    <p class="text-xs text-slate-400">Manual Operacional & Visual de Vendas</p>
                 </div>
-                <div class="mt-4 md:mt-0 bg-white/10 backdrop-blur-sm p-3 rounded-lg border border-white/20">
-                    <p class="text-sm font-semibold"><i class="fa-solid fa-circle-info mr-1"></i> Modelo Híbrido</p>
-                    <p class="text-xs text-red-100">Captação Descentralizada / Crédito Centralizado</p>
-                </div>
+            </div>
+            <div class="hidden md:block text-xs bg-red-900 px-3 py-1 rounded">
+                <i class="fa-solid fa-lock mr-1"></i> Uso Interno
             </div>
         </div>
-    </header>
+    </nav>
 
-    <!-- Main Content -->
-    <main class="container mx-auto px-4 py-8 max-w-5xl">
-        
-        <div class="space-y-8 relative">
+    <main class="container mx-auto p-4 max-w-5xl space-y-8 pb-12">
 
-            <!-- STEP 1: CAPTAÇÃO -->
-            <div class="step-item relative pl-16">
-                <!-- Icon & Line -->
-                <div class="absolute left-0 top-0 w-12 h-12 bg-slate-800 text-white rounded-full flex items-center justify-center z-10 shadow-md">
-                    <i class="fa-solid fa-bullhorn text-xl"></i>
-                </div>
-                <div class="step-line"></div>
-
-                <!-- Content -->
-                <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
-                    <div class="flex justify-between items-start mb-4">
-                        <h2 class="text-xl font-bold text-slate-800">1. Atração e Geração de Demanda</h2>
-                        <span class="bg-slate-100 text-slate-600 text-xs px-2 py-1 rounded font-mono">Topo de Funil</span>
-                    </div>
-                    <p class="text-slate-600 mb-4">
-                        O parceiro/vendedor gera sua própria demanda ou recebe clientes na porta. O foco é atrair o público C/D com a promessa de acessibilidade.
-                    </p>
-                    
-                    <div class="grid md:grid-cols-2 gap-4">
-                        <div class="bg-slate-50 p-3 rounded border border-slate-100">
-                            <p class="text-xs font-bold text-slate-500 uppercase mb-2">Ferramentas</p>
-                            <div class="flex flex-wrap gap-2">
-                                <span class="tool-badge text-xs px-2 py-1 rounded-full"><i class="fa-brands fa-whatsapp"></i> WhatsApp Business</span>
-                                <span class="tool-badge text-xs px-2 py-1 rounded-full"><i class="fa-brands fa-instagram"></i> Gerenciador Meta</span>
-                                <span class="tool-badge text-xs px-2 py-1 rounded-full"><i class="fa-solid fa-shop"></i> Porta da Loja</span>
-                            </div>
-                        </div>
-                        <div class="bg-slate-50 p-3 rounded border border-slate-100">
-                            <p class="text-xs font-bold text-slate-500 uppercase mb-2">Ação do Vendedor</p>
-                            <ul class="text-sm text-slate-600 list-disc list-inside">
-                                <li>Responder leads rapidamente (Speed to lead).</li>
-                                <li>Usar etiquetas no WhatsApp (Ex: "Lead Frio", "Negociação").</li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- STEP 2: TRIAGEM -->
-            <div class="step-item relative pl-16">
-                <div class="absolute left-0 top-0 w-12 h-12 bg-amber-500 text-white rounded-full flex items-center justify-center z-10 shadow-md">
-                    <i class="fa-solid fa-filter text-xl"></i>
-                </div>
-                <div class="step-line"></div>
-
-                <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 ring-2 ring-amber-100">
-                    <div class="flex justify-between items-start mb-4">
-                        <h2 class="text-xl font-bold text-slate-800">2. A "Peneira" (Pré-Qualificação)</h2>
-                        <span class="bg-amber-100 text-amber-700 text-xs px-2 py-1 rounded font-bold">Crítico</span>
-                    </div>
-                    <p class="text-slate-600 mb-4">
-                        Momento decisivo para definir o caminho do cliente. O vendedor deve identificar restrições no CPF antes de prometer prazos.
-                    </p>
-                    
-                    <div class="bg-amber-50 border-l-4 border-amber-500 p-4 mb-4">
-                        <p class="font-bold text-amber-900 text-sm mb-1"><i class="fa-solid fa-microphone"></i> Ação Principal: O Áudio da Verdade</p>
-                        <p class="text-sm text-amber-800 italic">"Fulano, para eu conseguir a melhor condição pra você, preciso saber: hoje existe alguma restrição no seu CPF ou seu score é baixo? Seja sincero para eu não queimar seu cadastro."</p>
-                    </div>
-
-                    <div class="flex flex-col md:flex-row gap-4 mt-4">
-                        <div class="flex-1 bg-green-50 p-3 rounded border border-green-100 text-center">
-                            <i class="fa-solid fa-check-circle text-green-500 mb-2"></i>
-                            <h4 class="font-bold text-green-700 text-sm">Sem Restrição / Limpo</h4>
-                            <p class="text-xs text-green-600">Encaminhar para <strong>Bancos Parceiros</strong></p>
-                        </div>
-                        <div class="flex-1 bg-red-50 p-3 rounded border border-red-100 text-center">
-                            <i class="fa-solid fa-circle-exclamation text-red-500 mb-2"></i>
-                            <h4 class="font-bold text-red-700 text-sm">Com Restrição / Score Baixo</h4>
-                            <p class="text-xs text-red-600">Encaminhar para <strong>Crediário Velot</strong></p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- STEP 3: ANÁLISE (RAMIFICAÇÃO DETALHADA) -->
-            <div class="step-item relative pl-16">
-                <div class="absolute left-0 top-0 w-12 h-12 bg-blue-600 text-white rounded-full flex items-center justify-center z-10 shadow-md">
-                    <i class="fa-solid fa-magnifying-glass-dollar text-xl"></i>
-                </div>
-                <div class="step-line"></div>
-
-                <div class="grid md:grid-cols-2 gap-6">
-                    
-                    <!-- Caminho A: Banco -->
-                    <div class="bg-white p-5 rounded-xl shadow-sm border border-slate-200 relative overflow-hidden">
-                        <div class="absolute top-0 right-0 bg-green-100 text-green-700 px-3 py-1 text-xs font-bold rounded-bl-lg">Caminho A: Bancos</div>
-                        <h3 class="font-bold text-lg mb-3 mt-2"><i class="fa-solid fa-building-columns text-slate-400 mr-2"></i>Financiamento Externo</h3>
-                        <p class="text-sm text-slate-500 mb-4">Para clientes com nome limpo.</p>
-                        
-                        <div class="space-y-4">
-                            <div class="bg-slate-50 p-3 rounded text-sm">
-                                <p class="font-bold text-slate-700 mb-2"><i class="fa-solid fa-list-check"></i> Checklist Documental</p>
-                                <ul class="check-list text-slate-600 text-xs">
-                                    <li><i class="fa-solid fa-id-card text-blue-500"></i> <strong>RG ou CNH:</strong> Legível, frente e verso.</li>
-                                    <li><i class="fa-solid fa-camera text-blue-500"></i> <strong>Selfie:</strong> Cliente segurando o documento (alguns bancos exigem).</li>
-                                </ul>
-                            </div>
-                            <div class="bg-green-50 p-2 rounded text-xs text-green-800">
-                                <i class="fa-solid fa-bolt mr-1"></i> <strong>Velocidade:</strong> Aprovação quase imediata. Menos exigência de papelada.
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Caminho B: Velot -->
-                    <div class="bg-white p-5 rounded-xl shadow-sm border-2 border-red-100 relative overflow-hidden">
-                        <div class="absolute top-0 right-0 bg-red-600 text-white px-3 py-1 text-xs font-bold rounded-bl-lg">Caminho B: Velot</div>
-                        <h3 class="font-bold text-lg mb-3 mt-2"><i class="fa-solid fa-id-card text-red-500 mr-2"></i>Crediário Próprio</h3>
-                        <p class="text-sm text-slate-500 mb-4">Análise manual e humanizada.</p>
-                        
-                        <div class="space-y-4">
-                            <div class="bg-red-50 p-3 rounded border border-red-100 text-sm">
-                                <p class="font-bold text-red-800 mb-2"><i class="fa-solid fa-list-check"></i> Checklist Rigoroso</p>
-                                <ul class="check-list text-slate-700 text-xs">
-                                    <li>
-                                        <i class="fa-solid fa-id-card text-red-500"></i> 
-                                        <span><strong>RG/CNH:</strong> Deve estar fora do plástico. Foto nítida frente e verso. Não pode ter cortes nas bordas.</span>
-                                    </li>
-                                    <li>
-                                        <i class="fa-solid fa-house text-red-500"></i> 
-                                        <span><strong>Comp. Residência:</strong> Conta de consumo (Água/Luz/Net) máx 3 meses. Em nome do cliente ou pais.</span>
-                                    </li>
-                                    <li>
-                                        <i class="fa-solid fa-file-invoice-dollar text-red-500"></i> 
-                                        <span><strong>Renda (Autônomo):</strong> <br>Extrato Bancário (PDF original ou Print longo) dos últimos <strong>90 dias</strong>.<br><em class="text-slate-500">Obrigatório mostrar saldo e movimentação diária.</em></span>
-                                    </li>
-                                    <li>
-                                        <i class="fa-solid fa-file-contract text-red-500"></i> 
-                                        <span><strong>Renda (CLT):</strong> Últimos 3 holerites legíveis.</span>
-                                    </li>
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- CHECKLIST DE DADOS (NOVA SEÇÃO) -->
-            <div class="step-item relative pl-16">
-                <div class="absolute left-0 top-0 w-12 h-12 bg-purple-600 text-white rounded-full flex items-center justify-center z-10 shadow-md">
-                    <i class="fa-solid fa-database text-xl"></i>
-                </div>
-                <div class="step-line"></div>
-
-                <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
-                    <h2 class="text-xl font-bold text-slate-800 mb-4">Dados Obrigatórios para Cadastro</h2>
-                    <p class="text-slate-600 mb-4">
-                        Antes de solicitar o faturamento, certifique-se de que coletou <strong>todos</strong> os dados abaixo para inserir no sistema. Faltar dados = Atraso na Nota Fiscal.
-                    </p>
-                    
-                    <div class="grid md:grid-cols-2 gap-6">
-                        <!-- Dados Pessoais -->
-                        <div class="bg-slate-50 p-4 rounded border border-slate-100">
-                            <h4 class="font-bold text-slate-700 mb-3 border-b pb-2">👤 Dados do Cliente</h4>
-                            <ul class="text-sm text-slate-600 space-y-2">
-                                <li class="flex justify-between"><span>Nome Completo:</span> <span class="font-mono text-xs bg-white px-1 border">Sem abreviações</span></li>
-                                <li class="flex justify-between"><span>CPF:</span> <span class="font-mono text-xs bg-white px-1 border">Apenas números</span></li>
-                                <li class="flex justify-between"><span>RG + Órgão Emissor:</span> <span class="font-mono text-xs bg-white px-1 border">Ex: SSP/SP</span></li>
-                                <li class="flex justify-between"><span>Data de Nascimento:</span> <span class="font-mono text-xs bg-white px-1 border">DD/MM/AAAA</span></li>
-                                <li class="flex justify-between"><span>Nome da Mãe:</span> <span class="font-mono text-xs bg-white px-1 border">Conforme RG</span></li>
-                                <li class="flex justify-between"><span>Estado Civil:</span> <span class="font-mono text-xs bg-white px-1 border">Solteiro/Casado/etc</span></li>
-                                <li class="flex justify-between"><span>Profissão:</span> <span class="font-mono text-xs bg-white px-1 border">Obrigatório</span></li>
-                            </ul>
-                        </div>
-
-                        <!-- Dados de Contato e Venda -->
-                        <div class="bg-slate-50 p-4 rounded border border-slate-100">
-                            <h4 class="font-bold text-slate-700 mb-3 border-b pb-2">📍 Contato & Venda</h4>
-                            <ul class="text-sm text-slate-600 space-y-2">
-                                <li class="flex justify-between"><span>CEP:</span> <span class="font-mono text-xs bg-white px-1 border">Válido</span></li>
-                                <li class="flex justify-between"><span>Endereço Completo:</span> <span class="font-mono text-xs bg-white px-1 border">Rua, Nº, Bairro</span></li>
-                                <li class="flex justify-between"><span>E-mail:</span> <span class="font-mono text-xs bg-white px-1 border text-red-600 font-bold">Essencial p/ NF</span></li>
-                                <li class="flex justify-between"><span>Whatsapp:</span> <span class="font-mono text-xs bg-white px-1 border">Com DDD</span></li>
-                                <li class="flex justify-between"><span>Referências:</span> <span class="font-mono text-xs bg-white px-1 border">2 Tel. Pessoais</span></li>
-                                <li class="flex justify-between"><span>Modelo da Moto:</span> <span class="font-mono text-xs bg-white px-1 border">Ex: Shineray Worker 125</span></li>
-                                <li class="flex justify-between"><span>Condição Pagto:</span> <span class="font-mono text-xs bg-white px-1 border">Ex: R$ 500 Ent + 36x</span></li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- STEP 4: FECHAMENTO -->
-            <div class="step-item relative pl-16">
-                <div class="absolute left-0 top-0 w-12 h-12 bg-slate-700 text-white rounded-full flex items-center justify-center z-10 shadow-md">
-                    <i class="fa-solid fa-file-signature text-xl"></i>
-                </div>
-                <div class="step-line"></div>
-
-                <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
-                    <h2 class="text-xl font-bold text-slate-800 mb-4">4. Fechamento e Faturamento</h2>
-                    <p class="text-slate-600 mb-4">
-                        O crédito foi aprovado. Agora a documentação é formalizada pela Matriz para garantir segurança jurídica.
-                    </p>
-                    
-                    <div class="flex flex-col md:flex-row gap-6">
-                        <div class="flex-1">
-                            <ul class="space-y-3">
-                                <li class="flex items-start">
-                                    <i class="fa-solid fa-1 text-slate-300 mt-1 mr-2"></i>
-                                    <span class="text-sm text-slate-700">Vendedor insere todos os dados acima no sistema "Internet".</span>
-                                </li>
-                                <li class="flex items-start">
-                                    <i class="fa-solid fa-2 text-slate-300 mt-1 mr-2"></i>
-                                    <span class="text-sm text-slate-700">Matriz valida os dados e emite <strong>Nota Fiscal</strong>.</span>
-                                </li>
-                                <li class="flex items-start">
-                                    <i class="fa-solid fa-3 text-slate-300 mt-1 mr-2"></i>
-                                    <span class="text-sm text-slate-700">Envio do Contrato e ATPV (Recibo de compra e venda).</span>
-                                </li>
-                            </ul>
-                        </div>
-                        <div class="flex-1 bg-slate-50 p-4 rounded border border-slate-100 flex flex-col justify-center">
-                            <p class="text-xs font-bold text-slate-500 uppercase mb-2">Entregáveis desta etapa</p>
-                            <div class="space-y-2">
-                                <div class="flex items-center text-sm"><i class="fa-solid fa-file-invoice text-blue-500 w-6"></i> Nota Fiscal Eletrônica</div>
-                                <div class="flex items-center text-sm"><i class="fa-solid fa-file-contract text-blue-500 w-6"></i> Contrato Assinado</div>
-                                <div class="flex items-center text-sm"><i class="fa-solid fa-key text-blue-500 w-6"></i> ATPV</div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- STEP 5: PÓS-VENDA -->
-            <div class="step-item relative pl-16">
-                <div class="absolute left-0 top-0 w-12 h-12 bg-green-600 text-white rounded-full flex items-center justify-center z-10 shadow-md">
-                    <i class="fa-solid fa-handshake text-xl"></i>
-                </div>
+        <!-- DIAGRAMA VISUAL RESUMIDO (NOVO) -->
+        <section class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 mb-8 overflow-x-auto">
+            <h3 class="text-xs font-bold text-slate-400 uppercase mb-4">Visão Geral do Processo (Macro)</h3>
+            <div class="flex items-center justify-between min-w-[600px] text-center">
                 
-                <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
-                    <h2 class="text-xl font-bold text-slate-800 mb-2">5. Entrega Técnica e Pós-Venda</h2>
-                    <p class="text-slate-600 mb-4 text-sm">
-                        Não é apenas entregar a chave. É garantir que o cliente pague o carnê e indique novos clientes.
-                    </p>
+                <!-- Passo 1 -->
+                <div class="flex flex-col items-center w-24">
+                    <div class="w-10 h-10 rounded-full bg-slate-700 text-white flex items-center justify-center mb-2"><i class="fa-solid fa-bullhorn"></i></div>
+                    <span class="text-xs font-bold text-slate-700">1. Atração</span>
+                </div>
+
+                <div class="flow-arrow"></div>
+
+                <!-- Passo 2 -->
+                <div class="flex flex-col items-center w-24">
+                    <div class="w-10 h-10 rounded-full bg-amber-500 text-white flex items-center justify-center mb-2"><i class="fa-solid fa-filter"></i></div>
+                    <span class="text-xs font-bold text-slate-700">2. Triagem</span>
+                </div>
+
+                <div class="flow-arrow"></div>
+
+                <!-- Passo 3 (Decisão) -->
+                <div class="flex flex-col items-center w-32 relative">
+                    <div class="w-10 h-10 rounded-full bg-blue-600 text-white flex items-center justify-center mb-2"><i class="fa-solid fa-magnifying-glass-dollar"></i></div>
+                    <span class="text-xs font-bold text-slate-700">3. Análise</span>
                     
-                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
-                        <div class="p-3 bg-slate-50 rounded hover:bg-slate-100 transition">
-                            <i class="fa-solid fa-camera text-slate-400 mb-2 block"></i>
-                            <span class="text-xs font-bold text-slate-700">Foto da Entrega</span>
+                    <!-- Ramificações Visuais -->
+                    <div class="absolute -bottom-8 flex gap-8 text-[10px] w-full justify-center opacity-70">
+                        <span class="text-green-600 font-bold"><i class="fa-solid fa-building-columns"></i> Banco</span>
+                        <span class="text-red-600 font-bold"><i class="fa-solid fa-motorcycle"></i> Velot</span>
+                    </div>
+                </div>
+
+                <div class="flow-arrow"></div>
+
+                <!-- Passo 4 -->
+                <div class="flex flex-col items-center w-24">
+                    <div class="w-10 h-10 rounded-full bg-slate-700 text-white flex items-center justify-center mb-2"><i class="fa-solid fa-file-invoice"></i></div>
+                    <span class="text-xs font-bold text-slate-700">4. Nota Fiscal</span>
+                </div>
+
+                <div class="flow-arrow"></div>
+
+                <!-- Passo 5 -->
+                <div class="flex flex-col items-center w-24">
+                    <div class="w-10 h-10 rounded-full bg-green-600 text-white flex items-center justify-center mb-2"><i class="fa-solid fa-key"></i></div>
+                    <span class="text-xs font-bold text-slate-700">5. Entrega</span>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- FLUXO DETALHADO (LINHA DO TEMPO) -->
+        <div class="relative">
+            
+            <!-- ETAPA 1 -->
+            <div class="step-item">
+                <div class="step-line"></div>
+                <div class="step-icon bg-slate-700">1</div>
+                
+                <h2 class="text-xl font-bold text-slate-800 mb-4 pt-2">Atração & Contato Inicial</h2>
+                
+                <div class="bg-white p-6 rounded-lg shadow-sm border border-slate-200">
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <h3 class="font-bold text-slate-700 mb-2"><i class="fa-solid fa-bullseye text-red-500"></i> Objetivo</h3>
+                            <p class="text-sm text-slate-600">Responder rápido (Speed to Lead). Tirar o cliente do comentário (Facebook/Insta) e levar para o WhatsApp.</p>
+                            
+                            <div class="mt-4">
+                                <h4 class="text-sm font-bold text-slate-900">O que perguntar agora?</h4>
+                                <ul class="list-disc list-inside text-sm text-slate-600 mt-1 space-y-1">
+                                    <li>Nome do cliente.</li>
+                                    <li>Modelo de interesse (ex: Worker 125).</li>
+                                    <li>Uso da moto (Trabalho ou Passeio?).</li>
+                                </ul>
+                            </div>
                         </div>
-                        <div class="p-3 bg-slate-50 rounded hover:bg-slate-100 transition">
-                            <i class="fa-solid fa-star text-yellow-400 mb-2 block"></i>
-                            <span class="text-xs font-bold text-slate-700">Google Review</span>
-                        </div>
-                        <div class="p-3 bg-slate-50 rounded hover:bg-slate-100 transition">
-                            <i class="fa-solid fa-book text-slate-400 mb-2 block"></i>
-                            <span class="text-xs font-bold text-slate-700">Entrega do Carnê</span>
-                        </div>
-                        <div class="p-3 bg-slate-50 rounded hover:bg-slate-100 transition">
-                            <i class="fa-solid fa-wrench text-slate-400 mb-2 block"></i>
-                            <span class="text-xs font-bold text-slate-700">Agendar Revisão</span>
+                        <div>
+                             <h3 class="font-bold text-slate-700 mb-2"><i class="fa-brands fa-whatsapp text-green-500"></i> Script de Abordagem</h3>
+                             <div class="script-box text-sm">
+                                "Olá [Nome], aqui é o [Seu Nome] da Velot Motors! Vi que você tem interesse na [Modelo]. Essa moto é excelente para quem quer economia. Você pretende usar ela para trabalho ou dia a dia?"
+                             </div>
                         </div>
                     </div>
                 </div>
             </div>
 
-        </div>
+            <!-- ETAPA 2 -->
+            <div class="step-item">
+                <div class="step-line"></div>
+                <div class="step-icon bg-amber-500">2</div>
+                
+                <h2 class="text-xl font-bold text-slate-800 mb-4 pt-2">A "Peneira" (Triagem)</h2>
 
-        <!-- Footer -->
-        <footer class="mt-12 text-center text-slate-400 text-sm">
-            <p>Velot Motors &copy; 2025 - Guia de Processos Internos</p>
+                <div class="bg-white p-6 rounded-lg shadow-sm border border-slate-200 border-t-4 border-t-amber-400">
+                    <p class="text-sm text-slate-600 mb-4 bg-amber-50 p-3 rounded border border-amber-100">
+                        <i class="fa-solid fa-triangle-exclamation text-amber-600"></i> <strong>Ponto Crítico:</strong> Identifique a situação do CPF imediatamente.
+                    </p>
+
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <h3 class="font-bold text-slate-800 text-sm uppercase mb-2">Checklist de Qualificação</h3>
+                            <ul class="space-y-2 text-sm text-slate-700">
+                                <li class="flex items-center"><i class="fa-solid fa-circle-question w-6 text-amber-500"></i> <strong>Restrição no CPF:</strong> Sim ou Não?</li>
+                                <li class="flex items-center"><i class="fa-solid fa-circle-question w-6 text-amber-500"></i> <strong>Score:</strong> Alto ou Baixo?</li>
+                                <li class="flex items-center"><i class="fa-solid fa-circle-question w-6 text-amber-500"></i> <strong>Entrada:</strong> Possui algum valor?</li>
+                                <li class="flex items-center"><i class="fa-solid fa-circle-question w-6 text-amber-500"></i> <strong>Possui CNH?</strong></li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-slate-800 text-sm uppercase mb-2">Script "Áudio da Verdade"</h3>
+                            <div class="script-box text-sm">
+                                "Fulano, meu trabalho é conseguir a aprovação pra você. Pra eu não queimar seu cadastro mandando pro lugar errado, preciso que seja sincero: hoje tem alguma pendência no CPF ou score baixo? Se tiver, me avisa que já mando direto pra nossa mesa própria."
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ETAPA 3 -->
+            <div class="step-item">
+                <div class="step-line"></div>
+                <div class="step-icon bg-blue-600">3</div>
+                
+                <h2 class="text-xl font-bold text-slate-800 mb-4 pt-2">Coleta e Análise (Bifurcação)</h2>
+                
+                <div class="grid md:grid-cols-2 gap-6">
+                    <!-- CAMINHO A: BANCOS -->
+                    <div class="bg-white p-5 rounded-lg shadow-md border-bank">
+                        <div class="flex justify-between items-center mb-3">
+                            <h3 class="font-bold text-lg text-green-700"><i class="fa-solid fa-building-columns mr-1"></i> Caminho A: Bancos</h3>
+                            <span class="text-[10px] bg-green-100 text-green-800 px-2 py-1 rounded font-bold uppercase">Sem Restrição</span>
+                        </div>
+                        <p class="text-xs text-slate-500 mb-4">Pan, Santander, Omni, BV.</p>
+                        
+                        <h4 class="font-bold text-sm text-slate-700 border-b pb-1 mb-2">O que pedir AGORA:</h4>
+                        <ul class="text-sm space-y-2 text-slate-600">
+                            <li><span class="data-required">CPF</span> (Apenas o número)</li>
+                            <li><span class="data-required">Data Nasc.</span></li>
+                            <li><span class="data-required">Nome Completo</span></li>
+                        </ul>
+
+                        <div class="mt-4 bg-green-50 p-2 rounded text-xs text-green-800">
+                            <i class="fa-solid fa-bolt"></i> <strong>Ação:</strong> Digitar na promotora. Se pedir foto, solicitar RG/CNH + Selfie.
+                        </div>
+                    </div>
+
+                    <!-- CAMINHO B: VELOT -->
+                    <div class="bg-white p-5 rounded-lg shadow-md border-velot relative">
+                        <div class="flex justify-between items-center mb-3">
+                            <h3 class="font-bold text-lg text-red-700"><i class="fa-solid fa-motorcycle mr-1"></i> Caminho B: Velot</h3>
+                            <span class="text-[10px] bg-red-100 text-red-800 px-2 py-1 rounded font-bold uppercase">Score Baixo</span>
+                        </div>
+                        
+                        <h4 class="font-bold text-sm text-slate-700 border-b pb-1 mb-2">Checklist de Documentos (Rigoroso):</h4>
+                        <ul class="text-sm space-y-3 text-slate-600">
+                            <li class="flex items-start gap-2">
+                                <i class="fa-solid fa-id-card text-slate-400 mt-1"></i>
+                                <div>
+                                    <strong>RG ou CNH:</strong>
+                                    <p class="text-xs text-red-600 font-bold">⚠️ Fora do plástico. Sem cortes.</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i class="fa-solid fa-house text-slate-400 mt-1"></i>
+                                <div>
+                                    <strong>Comp. Residência:</strong>
+                                    <p class="text-xs">Máx 3 meses. Água/Luz/Net. (Próprio ou Pais).</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i class="fa-solid fa-file-invoice-dollar text-slate-400 mt-1"></i>
+                                <div>
+                                    <strong>Renda (Obrigatório):</strong>
+                                    <ul class="list-disc list-inside text-xs text-slate-500 mt-1">
+                                        <li><strong>CLT:</strong> 3 últimos holerites.</li>
+                                        <li><strong>Autônomo:</strong> Extrato bancário (PDF) 90 dias.</li>
+                                    </ul>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ETAPA 4 -->
+            <div class="step-item">
+                <div class="step-line"></div>
+                <div class="step-icon bg-slate-700">4</div>
+                
+                <h2 class="text-xl font-bold text-slate-800 mb-4 pt-2">Fechamento & Faturamento</h2>
+                
+                <div class="bg-white p-6 rounded-lg shadow-sm border border-slate-200">
+                    <div class="bg-red-50 p-4 mb-4 rounded border border-red-200 flex items-start gap-3">
+                        <i class="fa-solid fa-triangle-exclamation text-red-600 mt-1"></i>
+                        <div>
+                            <p class="text-sm font-bold text-red-800">ATENÇÃO: DADOS OBRIGATÓRIOS</p>
+                            <p class="text-sm text-red-700">
+                                O sistema <strong>não emite</strong> a Nota Fiscal se qualquer um dos campos abaixo estiver vazio ou incorreto. Preencha tudo antes de enviar.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                        <!-- Bloco Pessoal -->
+                        <div class="border rounded p-3 bg-slate-50 relative group hover:border-red-300 transition-colors">
+                            <h4 class="text-xs font-bold text-slate-500 uppercase mb-2 border-b pb-2"><i class="fa-solid fa-user mr-1"></i> Dados Pessoais</h4>
+                            <ul class="text-xs space-y-3 text-slate-700">
+                                <li class="flex justify-between items-center"><span>Nome Completo (Sem abreviar)</span> <span class="required-tag">Obrigatório</span></li>
+                                <li class="flex justify-between items-center"><span>CPF (Apenas números)</span> <span class="required-tag">Obrigatório</span></li>
+                                <li class="flex justify-between items-center"><span>RG + Órgão Emissor</span> <span class="required-tag">Obrigatório</span></li>
+                                <li class="flex justify-between items-center"><span>Data de Emissão do RG</span> <span class="required-tag">Obrigatório</span></li>
+                                <li class="flex justify-between items-center"><span>Data de Nascimento</span> <span class="required-tag">Obrigatório</span></li>
+                                <li class="flex justify-between items-center"><span>Nome da Mãe</span> <span class="required-tag">Obrigatório</span></li>
+                                <li class="flex justify-between items-center"><span>Estado Civil</span> <span class="required-tag">Obrigatório</span></li>
+                                <li class="flex justify-between items-center"><span>Naturalidade (Cidade/Estado)</span> <span class="required-tag">Obrigatório</span></li>
+                            </ul>
+                        </div>
+
+                        <!-- Bloco Contato -->
+                        <div class="border rounded p-3 bg-slate-50 relative group hover:border-red-300 transition-colors">
+                            <h4 class="text-xs font-bold text-slate-500 uppercase mb-2 border-b pb-2"><i class="fa-solid fa-map-pin mr-1"></i> Contato & Endereço</h4>
+                            <ul class="text-xs space-y-3 text-slate-700">
+                                <li class="flex justify-between items-center"><span>CEP (Válido)</span> <span class="required-tag">Obrigatório</span></li>
+                                <li class="flex justify-between items-center"><span>Logradouro (Rua, Av.)</span> <span class="required-tag">Obrigatório</span></li>
+                                <li class="flex justify-between items-center"><span>Número da Casa</span> <span class="required-tag">Obrigatório</span></li>
+                                <li class="flex justify-between items-center"><span>Bairro</span> <span class="required-tag">Obrigatório</span></li>
+                                <li class="flex justify-between items-center"><span>Cidade / UF</span> <span class="required-tag">Obrigatório</span></li>
+                                <li class="flex justify-between items-center"><span>Celular (com WhatsApp)</span> <span class="required-tag">Obrigatório</span></li>
+                                <li class="flex justify-between items-center"><span class="font-bold text-red-700">E-mail (Para a NF)</span> <span class="required-tag">Obrigatório</span></li>
+                            </ul>
+                        </div>
+
+                        <!-- Bloco Venda -->
+                        <div class="border rounded p-3 bg-slate-50 relative group hover:border-red-300 transition-colors">
+                            <h4 class="text-xs font-bold text-slate-500 uppercase mb-2 border-b pb-2"><i class="fa-solid fa-file-invoice-dollar mr-1"></i> Dados da Venda</h4>
+                            <ul class="text-xs space-y-3 text-slate-700">
+                                <li class="flex justify-between items-center"><span>Profissão Exata</span> <span class="required-tag">Obrigatório</span></li>
+                                <li class="flex justify-between items-center"><span>Renda Mensal (R$)</span> <span class="required-tag">Obrigatório</span></li>
+                                <li class="flex justify-between items-center"><span>Modelo da Moto</span> <span class="required-tag">Obrigatório</span></li>
+                                <li class="flex justify-between items-center"><span>Valor de Entrada</span> <span class="required-tag">Obrigatório</span></li>
+                                <li class="flex justify-between items-center"><span>Qtd Parcelas (Carnê)</span> <span class="required-tag">Obrigatório</span></li>
+                                <li class="flex justify-between items-center"><span>Data 1º Vencimento</span> <span class="required-tag">Obrigatório</span></li>
+                                <div class="pt-2 mt-2 border-t border-slate-200">
+                                    <p class="mb-2 font-bold text-[10px] text-slate-500 uppercase">Referências (Só p/ Crediário)</p>
+                                    <li class="flex justify-between items-center mb-1"><span>Ref 1 (Nome + Tel)</span> <span class="required-tag">Obrigatório</span></li>
+                                    <li class="flex justify-between items-center"><span>Ref 2 (Nome + Tel)</span> <span class="required-tag">Obrigatório</span></li>
+                                </div>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ETAPA 5 -->
+            <div class="step-item">
+                <div class="step-icon bg-green-600">5</div>
+                
+                <h2 class="text-xl font-bold text-slate-800 mb-4 pt-2">Entrega & Pós-Venda</h2>
+                
+                <div class="bg-white p-6 rounded-lg shadow-sm border border-slate-200 border-b-4 border-b-green-500">
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <h3 class="font-bold text-slate-800 mb-2">Checklist da Entrega</h3>
+                            <ul class="space-y-2 text-sm text-slate-700">
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-check text-green-500"></i> Assinatura do Contrato/ATPV.</li>
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-check text-green-500"></i> Entrega Manual/Chave Reserva.</li>
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-check text-green-500"></i> Explicação do Carnê.</li>
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-camera text-green-500"></i> <strong>Foto Cliente + Moto.</strong></li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-slate-800 mb-2">Fidelização (WhatsApp)</h3>
+                            <div class="bg-slate-50 p-3 rounded border text-sm">
+                                <ul class="list-disc list-inside text-slate-600 space-y-1">
+                                    <li>Link Google (5 estrelas).</li>
+                                    <li>Contato Despachante.</li>
+                                    <li>Lembrete Revisão 1.000km.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div> <!-- Fim da Timeline -->
+
+        <footer class="text-center text-slate-400 text-xs mt-12 mb-4">
+            <p>Velot Motors © 2025 - Guia Visual e Operacional</p>
         </footer>
 
     </main>
-
 </body>
 </html>
